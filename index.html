@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aleksia Lleshi — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --deep: #23263a;      /* cave shadow violet-slate */
+    --foam: #a9ddd2;      /* seafoam */
+    --sun: #f4f1e6;       /* sunlit haze */
+    --stone: #c8bb8e;     /* ochre rock */
+    --mist: rgba(244, 241, 230, 0.72);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--deep); }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    color: var(--sun);
+    background: var(--deep);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  a { color: inherit; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px clamp(20px, 5vw, 64px) 40px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute; inset: -4%;
+    background: url("./img/cave.jpg") center 40% / cover no-repeat;
+    z-index: -2;
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(35,38,58,0.15) 0%, rgba(35,38,58,0) 35%, rgba(35,38,58,0.55) 75%, var(--deep) 100%);
+  }
+  /* light rays sweeping from the cave mouth */
+  .rays {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-conic-gradient(from 200deg at 6% 38%,
+      rgba(255,255,255,0.10) 0deg 2deg, rgba(255,255,255,0) 2deg 7deg);
+    mask-image: radial-gradient(ellipse at 6% 38%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 6% 38%, #000 0%, transparent 70%);
+    mix-blend-mode: screen;
+    animation: shimmer 9s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+  @keyframes shimmer { from { opacity: .55; } to { opacity: 1; } }
+
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; }
+  nav .mark { font-size: 22px; letter-spacing: .02em; }
+  nav ul { display: flex; gap: clamp(12px, 3vw, 28px); list-style: none; }
+  nav a { text-decoration: none; color: var(--sun); opacity: .85; transition: opacity .2s; }
+  nav a:hover, nav a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero-copy { max-width: 920px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--foam);
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--foam); }
+  h1 {
+    font-size: clamp(56px, 12vw, 160px);
+    line-height: .92;
+    letter-spacing: -0.02em;
+    margin: 18px 0 22px;
+    text-shadow: 0 2px 40px rgba(35,38,58,.45);
+  }
+  h1 em { font-style: italic; color: var(--foam); }
+  .lede { max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); color: var(--mist); text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-size: 14px; text-decoration: none;
+    border: 1px solid rgba(244,241,230,.35);
+    background: rgba(244,241,230,.08);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: background .25s, color .25s;
+  }
+  .btn.primary { background: var(--sun); color: var(--deep); border-color: var(--sun); }
+  .btn:hover { background: var(--foam); color: var(--deep); border-color: var(--foam); }
+
+  /* ---------- SECTIONS ---------- */
+  main { position: relative; }
+  section { padding: clamp(64px, 10vw, 120px) clamp(20px, 5vw, 64px); }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .label {
+    font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--stone);
+    margin-bottom: 14px;
+  }
+  h2 { font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.01em; margin-bottom: 40px; text-wrap: balance; }
+  h2 em { font-style: italic; color: var(--foam); }
+
+  .glass {
+    background: rgba(244,241,230,.06);
+    border: 1px solid rgba(244,241,230,.14);
+    border-radius: 20px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* About */
+  .about-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .about-grid { grid-template-columns: 1.3fr 1fr; align-items: stretch; } }
+  .about-text p { font-size: clamp(18px, 2vw, 22px); color: var(--mist); text-wrap: pretty; }
+  .about-text p + p { margin-top: 18px; }
+  .edu { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .edu h3 { font-size: 30px; line-height: 1.1; }
+  .edu .meta { font-size: 14px; color: var(--stone); }
+  .gpa { display: flex; align-items: baseline; gap: 10px; }
+  .gpa strong { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 56px; line-height: 1; color: var(--foam); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(169,221,210,.35); color: var(--sun);
+  }
+
+  /* Projects — over the tide image */
+  .tide { position: relative; isolation: isolate; }
+  .tide::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: url("./img/tide.png") center / cover no-repeat fixed;
+  }
+  .tide::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(35,38,58,.6) 18%, rgba(35,38,58,.6) 82%, var(--deep) 100%);
+  }
+  .projects { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .projects { grid-template-columns: 1.25fr 1fr; } }
+  .project { padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; }
+  .project header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .project h3 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; }
+  .project .date { font-size: 13px; color: var(--stone); white-space: nowrap; }
+  .project ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .project li { position: relative; padding-left: 20px; color: var(--mist); font-size: 15px; }
+  .project li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--foam); }
+  .repo { font-size: 14px; color: var(--foam); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; word-break: break-all; }
+  .repo:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Experience */
+  .exp { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .exp { grid-template-columns: 280px 1fr; } }
+  .exp-side h3 { font-size: 34px; line-height: 1.05; }
+  .exp-side p { color: var(--stone); font-size: 14px; margin-top: 8px; }
+  .exp-body { padding: clamp(24px, 3vw, 36px); }
+  .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .exp-body li { color: var(--mist); position: relative; padding-left: 20px; }
+  .exp-body li::before { content: ""; position: absolute; left: 0; top: .75em; width: 8px; height: 1px; background: var(--foam); }
+  .cert { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(244,241,230,.14); font-size: 14px; color: var(--sun); }
+  .cert span { color: var(--stone); }
+
+  /* Skills */
+  .skills { display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid rgba(244,241,230,.14); }
+  .skill-row { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 22px 0; border-bottom: 1px solid rgba(244,241,230,.14); }
+  @media (min-width: 720px) { .skill-row { grid-template-columns: 260px 1fr; align-items: center; } }
+  .skill-row h3 { font-size: 26px; }
+
+  /* Contact — over the light image */
+  .contact { position: relative; isolation: isolate; text-align: center; min-height: 80svh; display: flex; align-items: center; }
+  .contact::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: url("./img/light.png") center / cover no-repeat;
+  }
+  .contact::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(35,38,58,.35) 40%, rgba(35,38,58,.75) 100%);
+  }
+  .contact h2 { font-size: clamp(48px, 9vw, 128px); margin-bottom: 24px; }
+  .contact .lede { margin: 0 auto; }
+  .contact .cta { justify-content: center; }
+
+  footer { padding: 28px clamp(20px, 5vw, 64px); font-size: 13px; color: var(--stone); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* entrance */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .hero .reveal { transition-delay: calc(var(--i, 0) * 140ms); }
+
+  @media (max-width: 560px) {
+    nav ul { gap: 14px; }
+    nav ul li:nth-child(n+3) { display: none; }
+    .tide::before { background-attachment: scroll; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg, .rays { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Sunlight pouring into a sea cave over turquoise waves"></div>
+  <div class="rays" aria-hidden="true"></div>
+
+  <nav aria-label="Primary">
+    <a href="#top" class="mark serif" aria-label="Aleksia Lleshi, home">A. Lleshi</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-copy">
+    <p class="eyebrow reveal" style="--i:0">Software Engineer · New York</p>
+    <h1 class="serif reveal" style="--i:1">Aleksia<br><em>Lleshi</em></h1>
+    <p class="lede reveal" style="--i:2">
+      Computer Science student at Baruch College building retrieval systems, data pipelines,
+      and full-stack apps — finding the signal in the noise, like light through a sea cave.
+    </p>
+    <div class="cta reveal" style="--i:3">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="https://github.com/aleks2ia2" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <p class="label reveal">About</p>
+      <h2 class="serif reveal">Calm on the surface, <em>deep</em> underneath.</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I&apos;m a CS major with a Mathematics minor who loves turning messy information into something useful — whether that&apos;s semantic search over university policy documents or mapping parking-ticket hotspots across NYC.</p>
+          <p>I work across Python, C++, and JavaScript, with a soft spot for RAG, vector embeddings, and clean REST APIs. When I&apos;m not coding, I&apos;m helping students untangle calculus one step at a time.</p>
+        </div>
+        <article class="edu glass reveal" aria-labelledby="edu-title">
+          <div>
+            <h3 id="edu-title" class="serif">CUNY Baruch College</h3>
+            <p class="meta">B.S. Computer Science · Minor in Mathematics · Expected May 2028</p>
+          </div>
+          <div class="gpa"><strong>3.96</strong><span>GPA · Dean&apos;s List ×4</span></div>
+          <div class="chips" aria-label="Relevant coursework">
+            <span class="chip">Data Structures</span>
+            <span class="chip">Object-Oriented Programming</span>
+            <span class="chip">Discrete Mathematics</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="tide">
+    <div class="wrap">
+      <p class="label reveal">Projects</p>
+      <h2 class="serif reveal">Things I&apos;ve <em>built</em></h2>
+      <div class="projects">
+        <article class="project glass reveal">
+          <header>
+            <h3 class="serif">CUNY RAG Assistant</h3>
+            <span class="date">May 2026</span>
+          </header>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">Sentence Transformers</span>
+          </div>
+          <ul>
+            <li>Full-stack retrieval-augmented generation app answering CUNY policy questions, connecting a React UI to a Python FastAPI backend over REST.</li>
+            <li>Ingestion pipeline that chunks JSON documents, generates vector embeddings, and indexes them in ChromaDB for semantic search.</li>
+            <li>Preloaded the retriever at startup to cut first-request latency.</li>
+          </ul>
+          <a class="repo" href="https://github.com/cuny-qa-project/cuny-rag-assistant" target="_blank" rel="noopener">github.com/cuny-qa-project/cuny-rag-assistant ↗</a>
+        </article>
+
+        <article class="project glass reveal">
+          <header>
+            <h3 class="serif">NYC Parking Violations Analysis</h3>
+            <span class="date">Dec 2025</span>
+          </header>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Socrata API</span>
+          </div>
+          <ul>
+            <li>Data ingestion workflow pulling NYC Open Data violation records via the Socrata API, paginated in batches of 1,000.</li>
+            <li>Analyzed geographic patterns with Pandas, comparing neighborhoods by concentration of parking tickets.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="label reveal">Experience</p>
+      <h2 class="serif reveal">Teaching the <em>why</em>, not just the how</h2>
+      <div class="exp">
+        <div class="exp-side reveal">
+          <h3 class="serif">Recitation Leader</h3>
+          <p>SACC Center · New York, NY<br>Jan 2026 – Present</p>
+        </div>
+        <div class="exp-body glass reveal">
+          <ul>
+            <li>Lead pre-calculus recitation sessions, breaking concepts into structured, step-by-step solutions that build independent problem-solving.</li>
+            <li>Provide individualized tutoring in Calculus I, Calculus II, and Discrete Mathematics, adapting explanations to each student.</li>
+            <li>Guide students through challenging problems by reasoning through the underlying concepts and reinforcing analytical thinking.</li>
+          </ul>
+          <p class="cert">International Tutor Training Program Certification <span>· May 2026</span></p>
+        </div>
+      </div>
+
+      <div style="height: clamp(64px, 8vw, 96px)"></div>
+
+      <p class="label reveal">Toolkit</p>
+      <div class="skills reveal">
+        <div class="skill-row"><h3 class="serif">Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">JavaScript</span></div></div>
+        <div class="skill-row"><h3 class="serif">Web</h3><div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">CSS</span><span class="chip">REST APIs</span></div></div>
+        <div class="skill-row"><h3 class="serif">Data &amp; ML</h3><div class="chips"><span class="chip">Pandas</span><span class="chip">Sentence Transformers</span><span class="chip">ChromaDB</span></div></div>
+        <div class="skill-row"><h3 class="serif">Concepts</h3><div class="chips"><span class="chip">RAG</span><span class="chip">Vector embeddings</span><span class="chip">Semantic search</span><span class="chip">API pagination</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="label reveal">Contact</p>
+      <h2 class="serif reveal">Let&apos;s make <em>waves.</em></h2>
+      <p class="lede reveal">Open to internships and collaborations in software engineering, data, and AI.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="mailto:aleksia.lleshi@baruch.cuny.edu">aleksia.lleshi@baruch.cuny.edu</a>
+        <a class="btn" href="tel:+18458911498">845-891-1498</a>
+        <a class="btn" href="https://github.com/aleks2ia2" target="_blank" rel="noopener">github.com/aleks2ia2 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Aleksia Lleshi</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
